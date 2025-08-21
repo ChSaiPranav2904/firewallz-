@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Firewallz - Inventory</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to bottom, #0b1c2c, #1a472a);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+      padding-top: 50px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      text-shadow: 0 0 10px gold;
+    }
+
+    .form-container {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+      width: 90%;
+      max-width: 500px;
+    }
+
+    label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: bold;
+    }
+
+    select, input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      margin-bottom: 15px;
+    }
+
+    button {
+      background: #ff5733;
+      border: none;
+      padding: 12px;
+      width: 100%;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      color: white;
+      box-shadow: 0 0 10px #ff5733;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #c70039;
+      box-shadow: 0 0 20px #ff5733;
+    }
+
+    .message {
+      margin-top: 15px;
+      text-align: center;
+      font-weight: bold;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>🏏 Firewallz Inventory</h1>
+
+  <div class="form-container">
+    <form id="inventoryForm">
+      <label for="department">Department / Club / Association</label>
+      <input type="text" id="department" name="department" placeholder="e.g. CSE Dept, Music Club" required>
+
+      <label for="item">Select Item</label>
+      <select id="item" name="item" required>
+        <option value="">-- Choose an Item --</option>
+        <option value="Water Can">Water Can</option>
+        <option value="Water Bottles">Water Bottles</option>
+        <option value="Banana">Banana</option>
+        <option value="Glucose">Glucose</option>
+        <option value="Med Kits">Med Kits</option>
+        <option value="Chairs">Chairs</option>
+        <option value="Tables">Tables</option>
+        <option value="Manas">Manas</option>
+      </select>
+
+      <label for="quantity">Quantity</label>
+      <input type="number" id="quantity" name="quantity" placeholder="Enter quantity" required>
+
+      <button type="submit">Submit</button>
+    </form>
+    <p class="message" id="responseMsg"></p>
+  </div>
+
+  <script>
+    const scriptURL = "https://script.google.com/macros/s/AKfycbx2o-MrATay6jYgQ9GXMo0qvHTF_-w4XfikfxcE2sLv9fN-qxMrvk-Ec-Vl2EMzcjmD/exec"; // replace with your Google Apps Script Web App URL
+    const form = document.getElementById("inventoryForm");
+    const responseMsg = document.getElementById("responseMsg");
+
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+
+      const data = {
+        department: document.getElementById("department").value,
+        item: document.getElementById("item").value,
+        quantity: document.getElementById("quantity").value
+      };
+
+      fetch(scriptURL, {
+        method: "POST",
+        body: JSON.stringify(data)
+      })
+      .then(res => res.json())
+      .then(res => {
+        if(res.result === "success") {
+          responseMsg.style.display = "block";
+          responseMsg.style.color = "lightgreen";
+          responseMsg.textContent = "✅ Inventory recorded successfully!";
+          form.reset();
+        } else {
+          responseMsg.style.display = "block";
+          responseMsg.style.color = "red";
+          responseMsg.textContent = "❌ Something went wrong.";
+        }
+      })
+      .catch(err => {
+        responseMsg.style.display = "block";
+        responseMsg.style.color = "red";
+        responseMsg.textContent = "⚠️ Error connecting to database.";
+      });
+    });
+  </script>
+</body>
+</html>

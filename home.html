@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Firewallz - Home</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to bottom, #0b1c2c, #0b1c2c 60%, #1a472a 100%);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Stadium light beams */
+    .light {
+      position: absolute;
+      top: -100px;
+      width: 200px;
+      height: 500px;
+      background: rgba(255, 255, 200, 0.1);
+      transform: rotate(25deg);
+      filter: blur(40px);
+      animation: moveLights 6s ease-in-out infinite alternate;
+      z-index: 0;
+    }
+
+    .light:nth-child(2) {
+      left: 70%;
+      transform: rotate(-25deg);
+      animation-delay: 3s;
+    }
+
+    @keyframes moveLights {
+      from { opacity: 0.4; transform: rotate(20deg) translateY(0px); }
+      to { opacity: 0.8; transform: rotate(30deg) translateY(50px); }
+    }
+
+    nav {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      z-index: 2;
+    }
+
+    nav button {
+      background: #ff5733;
+      border: none;
+      padding: 10px 20px;
+      margin-left: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      color: white;
+      box-shadow: 0 0 12px #ff5733;
+      transition: all 0.3s ease;
+    }
+
+    nav button:hover {
+      background: #c70039;
+      transform: scale(1.05);
+      box-shadow: 0 0 18px #ff5733;
+    }
+
+    .logo {
+      max-width: 180px;
+      margin-top: 40px;
+      filter: drop-shadow(0px 0px 25px gold);
+      animation: float 4s ease-in-out infinite;
+      z-index: 3;
+      position: relative;
+    }
+
+    h1 {
+      margin-top: 20px;
+      font-size: 2rem;
+      text-align: center;
+      text-shadow: 0 0 12px rgba(255,255,255,0.8);
+      z-index: 2;
+    }
+
+    /* Floating logo animation */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+    }
+
+    /* Cricket ball */
+    .ball {
+      position: absolute;
+      bottom: 50px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 60px;
+      background: radial-gradient(circle, #d90429 70%, #8b0000 100%);
+      border-radius: 50%;
+      box-shadow: 0 0 20px rgba(255,50,50,0.8);
+      border: 3px solid white;
+      animation: bounce 2s infinite ease-in-out;
+      z-index: 2;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-120px); }
+    }
+
+    /* Cricket bats crossed */
+    .bat {
+      position: absolute;
+      width: 120px;
+      height: 250px;
+      background: #deb887;
+      border-radius: 5px;
+      z-index: 1;
+      top: 30%;
+    }
+
+    .bat::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 20px;
+      width: 80px;
+      height: 60px;
+      background: #8b4513;
+      border-radius: 8px;
+    }
+
+    .bat.left {
+      left: 45%;
+      transform: rotate(-40deg);
+    }
+
+    .bat.right {
+      right: 45%;
+      transform: rotate(40deg);
+    }
+
+    /* Badminton rackets */
+    .racket {
+      position: absolute;
+      width: 100px;
+      height: 150px;
+      border: 5px solid white;
+      border-radius: 50%;
+      background: transparent;
+      z-index: 1;
+      animation: swing 6s infinite ease-in-out;
+    }
+
+    .racket::after {
+      content: "";
+      position: absolute;
+      bottom: -50px;
+      left: 40px;
+      width: 20px;
+      height: 80px;
+      background: #444;
+      border-radius: 5px;
+    }
+
+    .racket.left {
+      left: 10%;
+      top: 30%;
+      animation-delay: 1s;
+    }
+
+    .racket.right {
+      right: 10%;
+      top: 30%;
+      animation-delay: 3s;
+    }
+
+    @keyframes swing {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(15deg); }
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Stadium lights -->
+  <div class="light"></div>
+  <div class="light"></div>
+
+  <!-- Navigation -->
+  <nav>
+    <button onclick="location.href='inventory.html'">🏏 Inventory</button>
+    <button onclick="location.href='schedule.html'">📅 Schedule</button>
+  </nav>
+
+
+  <div class="racket left"></div>
+  <div class="racket right"></div>
+
+  <!-- Logo -->
+  <img src="firewallz.jpg" alt="Firewallz Logo" class="logo">
+  <h1>Welcome to Firewallz <br> Inventory & Scheduling System</h1>
+
+  <!-- Cricket Ball -->
+  <div class="ball"></div>
+</body>
+</html>
